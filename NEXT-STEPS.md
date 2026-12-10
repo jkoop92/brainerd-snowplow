@@ -8,13 +8,19 @@ Start each Claude session with: "Read NEXT-STEPS.md and let's continue."
 - [x] Logos cropped and favicons made from the owner's files
 - [x] First version built: home, get a quote, how it works, services, towns index, 10 town pages, for plow companies, privacy, terms, thanks, 404
 - [x] Worker sends leads to Google Sheet, Slack and email (tested with stand-ins)
-- [ ] Owner: domain DNS moved from Namecheap to Cloudflare (`docs/lead-pipeline-setup.md` step 1)
-- [ ] Owner: Email Routing, Turnstile, Google Sheet script, Slack webhook, secrets (steps 2 to 6)
+- [x] Domain DNS moved from Namecheap to Cloudflare; old DreamHost records deleted (2026-12-10)
+- [x] Email Routing, Turnstile, Slack webhook, Apps Script deployed, Worker connected to GitHub `main`, five runtime secrets set
+- [x] Site live at brainerdsnowplow.com; test lead arrived in Slack and email (2026-12-10)
+- [ ] **Google Sheet not receiving leads yet.** Check the Worker's Observability log line `Google Sheet failed: ...` (table of causes in chat: bad token, access not "Anyone", wrong /exec URL)
+- [ ] Push the Turnstile logging change (commit 601616b on `claude/trusting-curie-ivbgw0`) to `main` once the owner approves
+- [ ] Check whether http:// redirects to https:// (Always Use HTTPS toggle couldn't be found in the dashboard)
+- [ ] Owner: delete the unused build-time copies of the secrets (Settings > Build) if not done
+- [ ] Owner: once happy with the new site, export anything wanted from the old WordPress and cancel DreamHost hosting
 - [x] Real Turnstile site key on every form page
 - [ ] Owner: decide the contact email for privacy/terms, and the legal name behind Brainerd Snowplow (TODO boxes on /privacy/ and /terms/)
 - [ ] Owner: review privacy policy and terms (ideally with a lawyer)
 - [ ] Owner: approve the promise "If no company covers your area, we'll let you know" (on thanks, FAQ, terms), or ask to remove it
-- [ ] Launch test from the checklist in step 8, then submit the sitemap in Search Console
+- [ ] Submit the sitemap in Google Search Console, add DMARC record (setup guide step 8)
 - [ ] Sign up the first plow companies
 
 ## Open decisions
@@ -24,6 +30,7 @@ Start each Claude session with: "Read NEXT-STEPS.md and let's continue."
 - A vector (SVG) version of the logo, if the designer has one.
 
 ## Record
+- Setup lessons: Worker secrets go in Settings > Variables and Secrets (runtime, type Secret), not Settings > Build; Text-type variables are wiped by each GitHub deploy.
 - Domain: brainerdsnowplow.com, registered at Namecheap (renewal date: TODO)
 - Cloudflare account: owner's
 - Lead inbox: leads@brainerdsnowplow.com, forwarding to the owner's Gmail
