@@ -174,8 +174,12 @@ function makeId(kind) {
 }
 
 async function verifyTurnstile(token, secret, ip) {
-  if (!token || !secret) {
-    if (!secret) console.error("TURNSTILE_SECRET_KEY is not set");
+  if (!secret) {
+    console.error("Turnstile: TURNSTILE_SECRET_KEY is not set on this Worker");
+    return false;
+  }
+  if (!token) {
+    console.error("Turnstile: the form arrived without a token (sent before the check finished, or the widget didn't load)");
     return false;
   }
   const body = new FormData();
@@ -185,6 +189,15 @@ async function verifyTurnstile(token, secret, ip) {
   try {
     const res = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body });
     const out = await res.json();
+    if (out.success !== true) {
+      // Codes: https://developers.cloudflare.com/turnstile/get-started/server-side-validation/
+      // invalid-input-secret = wrong secret key; timeout-or-duplicate = token expired or used twice;
+      // invalid-input-response = bad token. Also logs which hostname the token was made on.
+      console.error("Turnstile rejected:", JSON.stringify({
+        codes: out["error-codes"], hostname: out.hostname, secretLength: String(secret).length,
+        secretTrimmed: String(secret).trim() === String(secret),
+      }));
+    }
     return out.success === true;
   } catch (err) {
     console.error("Turnstile check failed:", err && err.message);
