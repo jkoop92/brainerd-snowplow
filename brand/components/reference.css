@@ -43,16 +43,16 @@ body { margin: 0; font-family: var(--font-sans); background: var(--surface); col
 .wd-heading { max-width: 720px; }
 .wd-heading-center { margin: 0 auto; text-align: center; }
 .wd-eyebrow {
-  display: block; margin: 0 0 var(--space-2); font-family: var(--font-display); font-size: 13px; line-height: 16px;
+  display: block; margin: 0 0 var(--space-2); font-family: var(--font-display); font-size: 15px; line-height: 16px;
   font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--brand);
 }
-.wd-heading-title { margin: 0; font-family: var(--font-display); font-weight: 700; color: var(--ink); font-size: 32px; line-height: 40px; }
-.wd-heading-h1 .wd-heading-title { font-size: 44px; line-height: 52px; }
+.wd-heading-title { margin: 0; font-family: var(--font-display); font-weight: 700; color: var(--ink); font-size: 38px; line-height: 44px; }
+.wd-heading-h1 .wd-heading-title { font-size: 52px; line-height: 56px; }
 .wd-heading-intro { margin: var(--space-4) 0 0; font-size: 20px; line-height: 32px; color: var(--ink-muted); }
 .wd-heading-center .wd-heading-intro { margin-left: auto; margin-right: auto; max-width: 60ch; }
 @media (max-width: 640px) {
-  .wd-heading-title { font-size: 26px; line-height: 34px; }
-  .wd-heading-h1 .wd-heading-title { font-size: 34px; line-height: 40px; }
+  .wd-heading-title { font-size: 32px; line-height: 36px; }
+  .wd-heading-h1 .wd-heading-title { font-size: 40px; line-height: 44px; }
 }
 
 /* Card */
@@ -64,7 +64,7 @@ body { margin: 0; font-family: var(--font-sans); background: var(--surface); col
 .wd-card-step {
   font-family: var(--font-sans); font-weight: 800; font-size: 40px; line-height: 40px; letter-spacing: -.02em; color: var(--brand);
 }
-.wd-card-title { margin: 0; font-family: var(--font-display); font-size: 24px; line-height: 32px; font-weight: 700; }
+.wd-card-title { margin: 0; font-family: var(--font-display); font-size: 28px; line-height: 32px; font-weight: 700; }
 .wd-card-body { margin: 0; font-size: 17px; line-height: 28px; color: var(--ink-muted); }
 .wd-card-action { margin-top: auto; padding-top: var(--space-2); }
 .wd-card-action a { color: var(--brand); font-weight: 700; text-underline-offset: 3px; }
@@ -90,7 +90,7 @@ textarea.wd-field-input { min-height: 120px; resize: vertical; }
   padding: var(--space-3) var(--space-6); background: var(--surface); border-bottom: 1px solid var(--line);
 }
 .wd-header-logo { display: block; flex: none; }
-.wd-header-logo img { display: block; height: 84px; width: auto; }
+.wd-header-logo img { display: block; height: 56px; width: auto; }
 .wd-header-logo .wd-logo-dark { display: none; }
 [data-theme="dark"] .wd-header-logo .wd-logo-light { display: none; }
 [data-theme="dark"] .wd-header-logo .wd-logo-dark { display: block; }

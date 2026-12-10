@@ -1,4 +1,4 @@
-/* the business — site styles.
+/* Brainerd Snowplow: site styles.
    Loads after brand/tokens.css and brand/components/reference.css.
    Every colour, size and space comes from a token: var(--…). */
 
@@ -190,7 +190,7 @@ span.todo { display: inline-block; }
 .site-footer .footer-heading { color: var(--brand); }
 .site-footer .icon { color: var(--brand); }
 .footer-grid { display: grid; gap: var(--space-12); grid-template-columns: minmax(0, 3fr) minmax(0, 2fr) minmax(0, 3fr); }
-.footer-logo img { height: 84px; width: auto; min-width: var(--logo-min-width); }
+.footer-logo img { height: 56px; width: auto; min-width: var(--logo-min-width); }
 .footer-tagline { margin-top: var(--space-4); max-width: 36ch; }
 .footer-heading { margin-bottom: var(--space-3); }
 .footer-links a { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; text-decoration: none; font-weight: 600; }
@@ -295,3 +295,134 @@ span.todo { display: inline-block; }
 
 /* Plain (non-link) lines in the footer contact list */
 .footer-links li > span { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; font-weight: 600; }
+
+
+/* =====================================================================
+   Brainerd Snowplow additions
+   ===================================================================== */
+
+/* Headings set in the condensed display face read better a touch tighter */
+.wd-heading-title, .h1, .h2, .h3, .wd-card-title { letter-spacing: 0.005em; }
+h2.h2, h2.h3, h3.h3 { color: var(--ink); }
+
+/* Header logo: smaller on phones so logo, button and menu fit one line at 375px */
+.wd-header-logo { display: flex; align-items: center; min-height: 44px; }
+@media (max-width: 720px) {
+  .wd-header-logo img { height: 40px; min-width: 0; }
+}
+@media (max-width: 960px) and (min-width: 721px) {
+  .wd-nav { gap: var(--space-4); }
+  .wd-header-logo img { height: 48px; }
+}
+@media (max-width: 1060px) and (min-width: 721px) {
+  .header-cta { display: none; }
+}
+
+/* ---------- Hero with the quote form ---------- */
+.hero { position: relative; background: var(--brand-soft); padding: var(--space-16) 0 var(--space-24); }
+.hero-split { display: grid; gap: var(--space-12); grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: start; }
+.hero-copy { display: flex; flex-direction: column; gap: var(--space-8); padding-top: var(--space-6); position: relative; z-index: 1; }
+.hero .wd-heading-intro { color: var(--ink); }
+.hero .form-card { position: relative; z-index: 1; }
+.drift { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: 64px; fill: var(--surface); pointer-events: none; }
+@media (max-width: 960px) {
+  .hero-split { grid-template-columns: minmax(0, 1fr); gap: var(--space-8); }
+  .hero-copy { padding-top: 0; }
+}
+@media (max-width: 720px) {
+  .hero { padding: var(--space-8) 0 var(--space-16); }
+  .drift { height: 32px; }
+}
+
+/* ---------- Form card ---------- */
+.form-card { box-shadow: var(--shadow-raised); }
+.form-card > p.small { margin-top: var(--space-2); }
+.form-card .form-alert { margin-top: var(--space-4); }
+.form-card .contact-form { margin-top: var(--space-6); }
+.contact-form .field-pair .wd-field { max-width: none; }
+select.wd-field-input { appearance: none; -webkit-appearance: none; padding-right: var(--space-12);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b1a2e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right var(--space-3) center; background-size: 20px; }
+select.wd-field-input:invalid { color: var(--ink-muted); }
+select.wd-field-input option { color: var(--ink); }
+
+/* Radio and checkbox choices: big, tappable, 44px+ */
+fieldset.wd-field { border: 0; margin: 0; padding: 0; min-width: 0; max-width: none; }
+fieldset.wd-field legend { padding: 0; margin-bottom: var(--space-2); }
+.choice-row { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.choice-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+.choice { position: relative; display: inline-flex; }
+.choice input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.choice span {
+  display: inline-flex; align-items: center; gap: var(--space-2); min-height: 48px; width: 100%;
+  padding: var(--space-2) var(--space-4); border: 1.5px solid var(--line-strong); border-radius: var(--radius-md);
+  background: var(--surface); color: var(--ink); font-weight: 600; cursor: pointer;
+  transition: background-color .15s, border-color .15s;
+}
+.choice input:hover + span { border-color: var(--brand); }
+.choice input:checked + span { background: var(--brand-soft); border-color: var(--brand); color: var(--brand-soft-ink); box-shadow: inset 0 0 0 1px var(--brand); }
+.choice input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 2px; }
+.choice input[type="checkbox"] + span::before,
+.choice input[type="radio"] + span::before {
+  content: ""; flex: none; width: 18px; height: 18px; border: 2px solid var(--line-strong); background: var(--surface);
+}
+.choice input[type="radio"] + span::before { border-radius: var(--radius-pill); }
+.choice input[type="checkbox"] + span::before { border-radius: var(--radius-sm); }
+.choice input[type="radio"]:checked + span::before { border-color: var(--brand); background: var(--brand); box-shadow: inset 0 0 0 3px var(--surface); }
+.choice input[type="checkbox"]:checked + span::before {
+  border-color: var(--brand); background: var(--brand) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center / 14px no-repeat;
+}
+.wd-field-error .choice span { border-color: var(--danger); }
+.choice-grid .choice { display: flex; }
+
+/* Consent box */
+.consent { display: flex; gap: var(--space-3); align-items: flex-start; cursor: pointer; }
+.consent input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: var(--brand); cursor: pointer; }
+.consent .small { color: var(--ink-muted); }
+.consent-field { max-width: none; }
+.wd-field-error .consent input { outline: 2px solid var(--danger); outline-offset: 2px; }
+
+/* ---------- Steps, lists ---------- */
+.steps { list-style: none; padding: 0; }
+.number-list { padding-left: var(--space-6); display: grid; gap: var(--space-3); }
+.number-list li::marker { color: var(--brand); font-weight: 800; }
+.next-steps { padding-top: var(--space-6); }
+.check-list li { font-weight: 600; }
+.split-top { align-items: start; }
+.disclosure { display: grid; gap: var(--space-8) var(--space-12); grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: start; }
+@media (max-width: 720px) { .disclosure { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- Towns ---------- */
+.town-grid { list-style: none; padding: 0; display: grid; gap: var(--space-3); grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.town-link {
+  display: flex; align-items: center; gap: var(--space-2); min-height: 56px; padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface);
+  color: var(--ink); font-weight: 700; text-decoration: none; transition: border-color .15s, background-color .15s;
+}
+.section-alt .town-link { background: var(--surface); }
+.town-link .icon { color: var(--brand); width: 20px; height: 20px; }
+.town-link:hover { border-color: var(--brand); background: var(--brand-soft); color: var(--brand-soft-ink); }
+@media (max-width: 960px) { .town-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .town-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.town-cards .card-link { color: var(--ink); text-decoration: none; }
+.town-cards .card-link:hover { color: var(--brand); text-decoration: underline; }
+.town-cards .wd-card { position: relative; }
+.town-cards .card-link::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius-lg); }
+.town-cards .wd-card:focus-within { outline: 2px solid var(--focus); outline-offset: 2px; }
+.town-cards .card-link:focus-visible { outline: none; }
+
+.breadcrumb { background: var(--brand-soft); padding-top: var(--space-4); color: var(--ink-muted); }
+.breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+.breadcrumb + .hero { padding-top: var(--space-4); }
+
+/* ---------- Closing band snowflake (the one decorative motif, once per page) ---------- */
+.snowflake { width: 40px; height: 40px; margin: 0 auto var(--space-4); fill: none; stroke: var(--on-primary-deep); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; opacity: .9; }
+
+/* ---------- Footer ---------- */
+.footer-towns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-6); }
+
+/* ---------- Legal pages ---------- */
+.legal { max-width: var(--text-max); }
+.legal h2 { margin-top: var(--space-8); }
+.legal ul { padding-left: var(--space-6); display: grid; gap: var(--space-2); }
+.legal > .todo:first-child { margin-bottom: var(--space-4); }

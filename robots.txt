@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /thanks/
+Disallow: /for-plow-companies/thanks/
 
-# TODO(setup): replace example.com with the client domain.
-Sitemap: https://example.com/sitemap.xml
+Sitemap: https://brainerdsnowplow.com/sitemap.xml

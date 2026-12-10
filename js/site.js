@@ -31,21 +31,22 @@
   }
 })();
 
-// Contact form: inline errors (per brand TextField rules) and sending without a page reload.
-// Without JS the form still works: the browser validates, and the Worker redirects to /thanks/.
+// Quote and plow-company forms: inline errors (per brand TextField rules) and sending without a page reload.
+// Without JS the forms still work: the browser validates, and the Worker redirects to the thanks page.
 (function () {
-  var form = document.querySelector('form[data-contact-form]');
+  var form = document.querySelector('form[data-lead-form]');
   if (!form) return;
   var alertBox = document.getElementById('form-alert');
   var alertText = document.getElementById('form-alert-text');
   var submit = form.querySelector('button[type="submit"]');
+  var submitLabel = submit.textContent;
 
   var messages = {
     missing: 'Some details are missing. Check the fields marked below and try again.',
     turnstile: "The spam check didn't go through. Wait for the check box to finish, then send again.",
-    too_long: 'One of the fields is too long. Shorten your message and try again.',
-    send: "Your message didn't send because of a problem with the website. Please try again, or call instead.",
-    network: "Your message didn't send. Check your connection and try again."
+    too_long: 'One of the fields is too long. Shorten it and try again.',
+    send: "Your request didn't send because of a problem with the website. Please try again in a minute.",
+    network: "Your request didn't send. Check your connection and try again."
   };
 
   var showAlert = function (code) {
@@ -54,44 +55,80 @@
     alertBox.focus();
   };
 
-  // Error code passed back by the Worker when JS was off (?error=…)
   var params = new URLSearchParams(window.location.search);
+  // Error code passed back by the Worker when JS was off (?error=…)
   if (params.get('error')) showAlert(params.get('error'));
+  // Town pages and links can pre-pick the town: /get-a-quote/?town=Baxter
+  var townSelect = form.querySelector('select[name="town"]');
+  if (townSelect && params.get('town')) {
+    Array.prototype.forEach.call(townSelect.options, function (o) {
+      if (o.value === params.get('town')) townSelect.value = o.value;
+    });
+  }
+  var pageField = form.querySelector('input[name="page"]');
+  if (pageField) pageField.value = window.location.pathname;
 
-  var fieldError = function (input) {
-    var v = input.validity;
-    if (v.valueMissing) return input.dataset.missing || 'This field is required.';
-    if (v.typeMismatch && input.type === 'email') return 'Enter a full email address, like name@business.com.';
+  // Driveway sizes for homes, lot sizes for businesses.
+  var sizeSelect = form.querySelector('select[name="size"]');
+  var syncSizes = function () {
+    if (!sizeSelect) return;
+    var picked = form.querySelector('input[name="property"]:checked');
+    var kind = picked ? picked.value : '';
+    Array.prototype.forEach.call(sizeSelect.querySelectorAll('optgroup'), function (g) {
+      var show = !kind || g.dataset.for === kind;
+      g.hidden = !show;
+      g.disabled = !show;
+    });
+    var chosen = sizeSelect.selectedOptions[0];
+    if (chosen && chosen.parentNode.disabled) sizeSelect.value = '';
+  };
+  Array.prototype.forEach.call(form.querySelectorAll('input[name="property"]'), function (r) {
+    r.addEventListener('change', syncSizes);
+  });
+  syncSizes();
+
+  var digits = function (s) { return (s.match(/\d/g) || []).length; };
+
+  // Each .wd-field is one question: a text box, a select, or a fieldset of radios/checkboxes.
+  var fieldError = function (wrap) {
+    var controls = wrap.querySelectorAll('input, select, textarea');
+    var first = controls[0];
+    if (!first) return '';
+    if (first.type === 'radio' || first.type === 'checkbox') {
+      if (!wrap.hasAttribute('data-required')) return '';
+      var any = Array.prototype.some.call(controls, function (c) { return c.checked; });
+      return any ? '' : (wrap.dataset.missing || 'Choose an option.');
+    }
+    var v = first.validity;
+    if (v.valueMissing) return wrap.dataset.missing || 'This field is required.';
+    if (v.typeMismatch && first.type === 'email') return 'Enter a full email address, like name@gmail.com.';
+    if (first.type === 'tel' && first.value && digits(first.value) < 10) return 'Enter a 10-digit phone number, like 218-555-0123.';
     if (v.tooLong) return 'This is too long. Shorten it and try again.';
     return '';
   };
 
-  var setFieldState = function (input) {
-    var wrap = input.closest('.wd-field');
-    var hint = wrap && wrap.querySelector('.wd-field-hint');
-    var msg = fieldError(input);
-    if (!wrap || !hint) return !msg;
-    if (!hint.dataset.original) hint.dataset.original = hint.textContent;
-    if (msg) {
-      wrap.classList.add('wd-field-error');
-      input.setAttribute('aria-invalid', 'true');
-      hint.textContent = msg;
-      hint.hidden = false;
-    } else {
-      wrap.classList.remove('wd-field-error');
-      input.removeAttribute('aria-invalid');
-      hint.textContent = hint.dataset.original;
-      hint.hidden = !hint.dataset.original.trim();
-    }
+  var setFieldState = function (wrap) {
+    var hint = wrap.querySelector('.wd-field-hint');
+    var msg = fieldError(wrap);
+    var controls = wrap.querySelectorAll('input, select, textarea');
+    if (!hint) return !msg;
+    if (hint.dataset.original === undefined) hint.dataset.original = hint.textContent;
+    Array.prototype.forEach.call(controls, function (c) {
+      if (msg) c.setAttribute('aria-invalid', 'true'); else c.removeAttribute('aria-invalid');
+    });
+    wrap.classList.toggle('wd-field-error', !!msg);
+    hint.textContent = msg || hint.dataset.original;
+    hint.hidden = !hint.textContent.trim();
     return !msg;
   };
 
-  var inputs = Array.prototype.slice.call(form.querySelectorAll('.wd-field-input'));
-  inputs.forEach(function (input) {
-    input.addEventListener('blur', function () { if (input.value) setFieldState(input); });
-    input.addEventListener('input', function () {
-      if (input.closest('.wd-field-error')) setFieldState(input);
+  var fields = Array.prototype.slice.call(form.querySelectorAll('.wd-field'));
+  fields.forEach(function (wrap) {
+    wrap.addEventListener('focusout', function (e) {
+      if (e.target.value && e.target.type !== 'radio' && e.target.type !== 'checkbox') setFieldState(wrap);
     });
+    wrap.addEventListener('input', function () { if (wrap.classList.contains('wd-field-error')) setFieldState(wrap); });
+    wrap.addEventListener('change', function () { if (wrap.classList.contains('wd-field-error')) setFieldState(wrap); });
   });
 
   form.noValidate = true;
@@ -99,19 +136,19 @@
     e.preventDefault();
     alertBox.hidden = true;
     var firstBad = null;
-    inputs.forEach(function (input) { if (!setFieldState(input) && !firstBad) firstBad = input; });
-    if (firstBad) { firstBad.focus(); return; }
+    fields.forEach(function (wrap) { if (!setFieldState(wrap) && !firstBad) firstBad = wrap; });
+    if (firstBad) { firstBad.querySelector('input, select, textarea').focus(); return; }
 
     submit.disabled = true;
     submit.textContent = 'Sending…';
     fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
       .then(function (r) { return r.json().catch(function () { return { ok: false, error: 'send' }; }); })
       .then(function (res) {
-        if (res.ok) { window.location.href = '/thanks/'; return; }
+        if (res.ok) { window.location.href = form.dataset.thanks || '/thanks/'; return; }
         showAlert(res.error);
         if (window.turnstile) window.turnstile.reset();
       })
       .catch(function () { showAlert('network'); })
-      .then(function () { submit.disabled = false; submit.textContent = 'Send message'; });
+      .then(function () { submit.disabled = false; submit.textContent = submitLabel; });
   });
 })();

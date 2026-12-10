@@ -1,8 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- TODO(setup): replace example.com with the client domain, and list every public page. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://example.com/</loc></url>
-  <url><loc>https://example.com/services/</loc></url>
-  <url><loc>https://example.com/about/</loc></url>
-  <url><loc>https://example.com/contact/</loc></url>
+  <url><loc>https://brainerdsnowplow.com/</loc></url>
+  <url><loc>https://brainerdsnowplow.com/get-a-quote/</loc></url>
+  <url><loc>https://brainerdsnowplow.com/how-it-works/</loc></url>
+  <url><loc>https://brainerdsnowplow.com/services/</loc></url>
+  <url><loc>https://brainerdsnowplow.com/snow-plowing/</loc></url>
+  <url><loc>https://brainerdsnowplow.com/snow-plowing/brainerd/</loc></url>
+  <url><loc>https://brainerdsnowplow.com/snow-plowing/baxter/</loc></url>
+  <url><loc>https://brainerdsnowplow.com/snow-plowing/nisswa/</loc></url>
+  <url><loc>https://brainerdsnowplow.com/snow-plowing/pequot-lakes/</loc></url>
+  <url><loc>https://brainerdsnowplow.com/snow-plowing/crosslake/</loc></url>
+  <url><loc>https://brainerdsnowplow.com/snow-plowing/breezy-point/</loc></url>
+  <url><loc>https://brainerdsnowplow.com/snow-plowing/crosby/</loc></url>
+  <url><loc>https://brainerdsnowplow.com/snow-plowing/pine-river/</loc></url>
+  <url><loc>https://brainerdsnowplow.com/snow-plowing/merrifield/</loc></url>
+  <url><loc>https://brainerdsnowplow.com/snow-plowing/garrison/</loc></url>
+  <url><loc>https://brainerdsnowplow.com/for-plow-companies/</loc></url>
+  <url><loc>https://brainerdsnowplow.com/privacy/</loc></url>
+  <url><loc>https://brainerdsnowplow.com/terms/</loc></url>
 </urlset>
