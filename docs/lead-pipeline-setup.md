@@ -28,7 +28,7 @@ The domain stays registered (and renewed) at Namecheap. Only the DNS moves. You 
 ## 3. Turnstile (spam protection on the forms)
 
 1. In Cloudflare, open **Turnstile**, then **Add widget**. Name it "Brainerd Snowplow forms", add the hostname `brainerdsnowplow.com`, mode **Managed**.
-2. Copy the **site key**. Send it to Claude (it's public, it goes in the pages) to replace the test key `1x00000000000000000000AA` on every page with a form.
+2. The **site key** (`0x4AAAAAAGoqmcGBfRW3HFsm`) is already on every page with a form.
 3. Keep the **secret key** for step 6.
 
 ## 4. Google Sheet lead log

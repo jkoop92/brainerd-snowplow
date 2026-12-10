@@ -10,7 +10,7 @@ Start each Claude session with: "Read NEXT-STEPS.md and let's continue."
 - [x] Worker sends leads to Google Sheet, Slack and email (tested with stand-ins)
 - [ ] Owner: domain DNS moved from Namecheap to Cloudflare (`docs/lead-pipeline-setup.md` step 1)
 - [ ] Owner: Email Routing, Turnstile, Google Sheet script, Slack webhook, secrets (steps 2 to 6)
-- [ ] Replace the Turnstile test site key on every form page with the real one
+- [x] Real Turnstile site key on every form page
 - [ ] Owner: decide the contact email for privacy/terms, and the legal name behind Brainerd Snowplow (TODO boxes on /privacy/ and /terms/)
 - [ ] Owner: review privacy policy and terms (ideally with a lawyer)
 - [ ] Owner: approve the promise "If no company covers your area, we'll let you know" (on thanks, FAQ, terms), or ask to remove it
