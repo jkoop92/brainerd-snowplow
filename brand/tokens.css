@@ -1,0 +1,73 @@
+/* Client design tokens.
+   Swap the colour values (and fonts, if the client has their own) for each client. Keep the token NAMES:
+   css/site.css and brand/components/reference.css depend on them. Every text pair noted below must still
+   pass WCAG AA (4.5:1) after you change it: check with https://webaim.org/resources/contrastchecker/ */
+
+@font-face { font-family: 'Arvo'; src: url('fonts/arvo-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Arvo'; src: url('fonts/arvo-latin-700-normal.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Figtree'; src: url('fonts/figtree-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Figtree'; src: url('fonts/figtree-latin-500-normal.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Figtree'; src: url('fonts/figtree-latin-600-normal.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Figtree'; src: url('fonts/figtree-latin-700-normal.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Figtree'; src: url('fonts/figtree-latin-800-normal.woff2') format('woff2'); font-weight: 800; font-style: normal; font-display: swap; }
+
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+  --content-max: 1120px;
+  --text-max: 70ch;
+  --logo-min-width: 120px;
+  --font-display: "Arvo", Rockwell, "Rockwell Nova", Georgia, serif;
+  --font-sans: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+:root, [data-theme="light"] {
+  /* Identity: the client's main brand colour and a darker shade of it */
+  --primary: #1f4e79;            /* section fields, links via --brand */
+  --primary-deep: #13314d;       /* closing CTA band, photo overlays */
+  --on-primary-deep: #ffffff;    /* text on --primary / --primary-deep */
+  --brand: var(--primary);       /* buttons, links, active states */
+  --on-brand: #ffffff;           /* text on --brand */
+  --brand-soft: #e7eef6;         /* tinted tags, icon tiles */
+  --brand-soft-ink: #1f4e79;     /* text on --brand-soft */
+  /* Accent: one per screen, usually the phone-call button. Never as text on white. */
+  --accent: #f2a93b;
+  --on-accent: #0e1726;
+  /* Neutral page */
+  --surface: #ffffff;
+  --surface-alt: #f4f6f9;
+  --ink: #0e1726;
+  --ink-muted: #4a5568;
+  --line: #d5dce6;
+  --line-strong: #7d8aa0;
+  --focus: var(--primary);
+  --success: #1e6b45;
+  --danger: #b42318;
+  --shadow-card: 0 1px 2px rgba(14,23,38,0.06), 0 4px 16px rgba(14,23,38,0.08);
+  --shadow-raised: 0 2px 4px rgba(14,23,38,0.08), 0 12px 32px rgba(14,23,38,0.14);
+}
+
+/* Type styles */
+.display { font-family: var(--font-display); font-size: 64px; line-height: 68px; font-weight: 700; letter-spacing: -0.01em; }
+.h1 { font-family: var(--font-display); font-size: 44px; line-height: 52px; font-weight: 700; }
+.h2 { font-family: var(--font-display); font-size: 32px; line-height: 40px; font-weight: 700; }
+.h3 { font-family: var(--font-display); font-size: 24px; line-height: 32px; font-weight: 700; }
+.eyebrow { font-family: var(--font-display); font-size: 13px; line-height: 16px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.lead { font-family: var(--font-sans); font-size: 20px; line-height: 32px; font-weight: 400; }
+.body { font-family: var(--font-sans); font-size: 17px; line-height: 28px; font-weight: 400; }
+.body-strong { font-family: var(--font-sans); font-size: 17px; line-height: 28px; font-weight: 600; }
+.small { font-family: var(--font-sans); font-size: 14px; line-height: 20px; font-weight: 400; }
+.label { font-family: var(--font-sans); font-size: 15px; line-height: 20px; font-weight: 600; }
+.button { font-family: var(--font-sans); font-size: 16px; line-height: 20px; font-weight: 700; }
+.numeral { font-family: var(--font-sans); font-size: 56px; line-height: 56px; font-weight: 800; letter-spacing: -0.02em; }

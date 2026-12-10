@@ -1,0 +1,29 @@
+// Cloudflare config for a client site built from 218-site-template.
+// The whole folder is served as static files; the Worker only handles /api/* (the contact form).
+// Files that shouldn't be public (CLAUDE.md, docs, this config, the Worker source) are listed in .assetsignore.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // TODO(setup): the Worker name, usually the domain with dashes, e.g. "lakeside-plumbing". Must match the Cloudflare project name.
+  "name": "client-site",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  // Can send only to inboxes verified under Email Routing > Destination addresses.
+  // The inbox itself is the TO_EMAIL secret (set in Cloudflare), so it never appears in this repo.
+  "send_email": [
+    { "name": "CONTACT_EMAIL" }
+  ],
+  "vars": {
+    // TODO(setup): sender on the client's domain, e.g. website@lakesideplumbing.com (Email Routing must be on for the domain).
+    "FROM_EMAIL": "website@example.com",
+    // TODO(setup): how the site is named in form emails, e.g. "Lakeside Plumbing website".
+    "SITE_NAME": "Client website"
+  },
+  "observability": { "enabled": true }
+}

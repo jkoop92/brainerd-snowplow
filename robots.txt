@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# TODO(setup): replace example.com with the client domain.
+Sitemap: https://example.com/sitemap.xml
