@@ -426,3 +426,29 @@ fieldset.wd-field legend { padding: 0; margin-bottom: var(--space-2); }
 .legal h2 { margin-top: var(--space-8); }
 .legal ul { padding-left: var(--space-6); display: grid; gap: var(--space-2); }
 .legal > .todo:first-child { margin-bottom: var(--space-4); }
+
+/* ---------- Snow plowing cost guide ---------- */
+.page-hero .breadcrumb { background: none; padding: 0; margin-bottom: var(--space-4); }
+.cost-intro { margin-top: var(--space-6); max-width: var(--text-max); }
+.cost-intro + .button-row { margin-top: var(--space-6); }
+.cost-list { padding-left: var(--space-6); display: grid; gap: var(--space-3); }
+.cost-list li::marker { color: var(--brand); }
+.property-types { align-items: start; }
+
+.price-block > * + * { margin-top: var(--space-4); }
+.table-wrap {
+  overflow-x: auto; -webkit-overflow-scrolling: touch;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow-card);
+}
+.table-wrap:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.price-table { width: 100%; min-width: 640px; border-collapse: collapse; }
+.price-table th, .price-table td {
+  text-align: left; vertical-align: top; padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--line);
+}
+.price-table thead th { background: var(--brand-soft); color: var(--brand-soft-ink); font-weight: 700; }
+.price-table tbody th { font-weight: 600; color: var(--ink); }
+.price-table td { color: var(--ink-muted); }
+.price-table td.price { color: var(--ink); font-weight: 700; white-space: nowrap; }
+.price-table tbody tr:last-child > * { border-bottom: 0; }
+.table-note { font-weight: 600; }
+.table-cta a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
