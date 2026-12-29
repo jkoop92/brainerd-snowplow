@@ -23,6 +23,11 @@ Start each Claude session with: "Read NEXT-STEPS.md and let's continue."
 - [ ] Submit the sitemap in Google Search Console, add DMARC record (setup guide step 8)
 - [ ] Sign up the first plow companies
 
+## Cost guide (/snow-plowing-cost/, added 2026-12-29)
+- Copy from the owner's Claude Doc "Brainerd Snowplow: snow plowing cost guide". Prices are central Minnesota ranges, not Brainerd quotes: check them with a partner plow company.
+- Each fall: update the price table, the year in the title tag, "Updated" date and dateModified in the JSON-LD.
+- When /seasonal-vs-per-push-snow-plowing/, /long-driveway-snow-plowing/ or /cabin-snow-plowing/ exist, add the links the Doc lists to the matching sections.
+
 ## Open decisions
 - Exclusive or shared leads. The consent text caps sharing at "up to three companies".
 - Lead prices for per-lead and all-leads plans.
