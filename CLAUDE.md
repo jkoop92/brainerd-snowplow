@@ -57,6 +57,7 @@ The owner set this site up themselves and is happy to do the Cloudflare, Google 
 - **Pages:** static HTML and CSS with minimal vanilla JS, no build step, hosted on Cloudflare from the client's own Cloudflare account. Shared styles live in `css/site.css`.
 - **Forms:** the quote form posts to `/api/quote`, the plow-company form to `/api/partner`, both handled by `worker/index.js`. It checks Turnstile, then sends each submission to the Google Sheet, Slack and email at once. Allowed values for every choice field are listed in the Worker: change the form and the Worker together.
 - **Secrets** (`TURNSTILE_SECRET_KEY`, `TO_EMAIL`, `SHEET_WEBHOOK_URL`, `SHEET_TOKEN`, `SLACK_WEBHOOK_URL`) live only in Cloudflare, never in the repo.
+- **Cache busting:** every page links CSS and JS with `?v=YYYYMMDD`. When you change `css/`, `js/` or `brand/` CSS, bump that number on every page, or visitors keep the old styles for up to an hour.
 - **Header, footer, closing band and the quote form** are copied into every page. A change to one of them goes on all pages (the quote form is on the home page, `/get-a-quote/` and all 10 town pages).
 
 ## Before calling a page done
