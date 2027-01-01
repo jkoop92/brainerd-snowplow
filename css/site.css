@@ -452,3 +452,24 @@ fieldset.wd-field legend { padding: 0; margin-bottom: var(--space-2); }
 .price-table tbody tr:last-child > * { border-bottom: 0; }
 .table-note { font-weight: 600; }
 .table-cta a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+
+/* ---------- Town page price table, cabin comparison table ---------- */
+.price-table-compact { min-width: 0; }
+.price-table-compact td.price { width: 40%; }
+.compare-table { min-width: 0; table-layout: fixed; }
+.compare-table thead th { width: 40%; }
+.compare-table thead td { width: 20%; background: var(--brand-soft); }
+
+@media (max-width: 639px) {
+  .table-stack { overflow: visible; }
+  .compare-table, .compare-table tbody, .compare-table tr, .compare-table th, .compare-table td { display: block; width: auto; }
+  .compare-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .compare-table tbody tr { border-bottom: 1px solid var(--line); }
+  .compare-table tbody tr:last-child { border-bottom: 0; }
+  .compare-table tbody th { background: var(--brand-soft); color: var(--brand-soft-ink); border-bottom: 0; }
+  .compare-table tbody td { border-bottom: 0; padding-top: var(--space-2); }
+  .compare-table tbody td::before { content: attr(data-label); display: block; font-weight: 700; color: var(--ink); }
+  .compare-table tbody td:last-child { padding-bottom: var(--space-4); }
+}
+.town-lakes { gap: 0; }
+.town-lakes a { display: inline-flex; align-items: center; min-height: 44px; }

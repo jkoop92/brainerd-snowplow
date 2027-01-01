@@ -26,7 +26,14 @@ Start each Claude session with: "Read NEXT-STEPS.md and let's continue."
 ## Cost guide (/snow-plowing-cost/, added 2026-12-29)
 - Copy from the owner's Claude Doc "Brainerd Snowplow: snow plowing cost guide". Prices are central Minnesota ranges, not Brainerd quotes: check them with a partner plow company.
 - Each fall: update the price table, the year in the title tag, "Updated" date and dateModified in the JSON-LD.
-- When /seasonal-vs-per-push-snow-plowing/, /long-driveway-snow-plowing/ or /cabin-snow-plowing/ exist, add the links the Doc lists to the matching sections.
+- When /seasonal-vs-per-push-snow-plowing/ or /long-driveway-snow-plowing/ exist, add the links the Doc lists to the matching sections.
+
+## Brainerd page rewrite and cabin page (added 2027-01-01)
+- Copy from the owner's Claude Docs "snow plowing in Brainerd, MN page" and "lake cabin and seasonal home plowing page".
+- Prices on both pages must match the cost guide. The Brainerd table reads the cost guide's rows; the cabin page's figures are typed in.
+- The Brainerd snow rules were checked against city code on 2027-01-01. Re-check them each fall.
+- The quote form has no message box, so both pages say to ask companies about extras when they get in touch. If a cabin option or a notes box is ever added to the form, update that wording (and the cost guide's "mention your driveway's length..." line).
+- The long driveway page doesn't exist yet: the Brainerd page has no link to it.
 
 ## Open decisions
 - Exclusive or shared leads. The consent text caps sharing at "up to three companies".
